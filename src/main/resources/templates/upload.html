@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Upload File</title>
+
+<style>
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+.card {
+    width: 420px;
+    background: #fff;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.card h2 {
+    text-align: center;
+    margin-bottom: 22px;
+    color: #333;
+}
+
+.upload-box {
+    border: 2px dashed #aaa;
+    padding: 28px;
+    text-align: center;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.upload-box:hover {
+    border-color: #007bff;
+    background: #f4f9ff;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+.file-name {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #555;
+}
+
+button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background: #007bff;
+    border: none;
+    color: #fff;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #0056b3;
+}
+
+/* View Files button */
+.view-btn {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    padding: 11px;
+    background: #28a745;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.view-btn:hover {
+    background: #218838;
+}
+
+.note {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 15px;
+    color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Upload File</h2>
+
+    <form action="/upload-file"
+          method="post"
+          enctype="multipart/form-data">
+
+        <label class="upload-box">
+            📁 Click to select file
+            <input type="file" name="file" id="fileInput" required>
+            <div class="file-name" id="fileName">
+                No file selected
+            </div>
+        </label>
+
+        <button type="submit">⬆ Upload</button>
+    </form>
+
+    <!-- ✅ Go to File Listing Page -->
+    <a href="/files" class="view-btn">
+        📄 View Uploaded Files
+    </a>
+
+    <div class="note">
+        Supported: Any file type
+    </div>
+</div>
+
+<script>
+const input = document.getElementById("fileInput");
+const fileName = document.getElementById("fileName");
+
+input.addEventListener("change", function () {
+    fileName.textContent =
+        this.files.length > 0
+            ? this.files[0].name
+            : "No file selected";
+});
+</script>
+
+</body>
+</html>
